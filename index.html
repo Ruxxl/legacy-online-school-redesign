@@ -29,12 +29,12 @@ a{color:inherit;text-decoration:none}
 .wrap{position:relative;padding:0 64px}
 
 /* NAV */
-nav{display:flex;align-items:center;gap:56px;padding:34px 0}
+nav{display:flex;align-items:center;gap:44px;padding:34px 0}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:46px;width:auto}
 .brand b{display:block;font-weight:600;letter-spacing:.14em;font-size:20px;line-height:1}
 .brand span{display:block;font-size:var(--fs-xs);color:var(--mut);margin-top:5px;letter-spacing:.04em}
-.links{display:flex;gap:40px;font-size:var(--fs-sm);color:#d8d5e8}
+.links{display:flex;gap:28px;font-size:var(--fs-sm);color:#d8d5e8}
 .links a{position:relative;padding:6px 0;transition:.2s}
 .links a:hover{color:#fff}
 .links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.25s}
@@ -146,6 +146,29 @@ footer .brand img{height:40px}
 .ribbon{position:fixed;right:34px;bottom:34px;z-index:50;background:#111;color:#fff;border:1px solid rgba(255,255,255,.2);padding:12px 18px;border-radius:99px;font-size:var(--fs-xs);box-shadow:0 14px 40px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center}
 .ribbon i{width:9px;height:9px;border-radius:50%;background:var(--orange)}
 
+/* EXTRA SECTIONS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:st}
+.st{padding:30px;border-radius:28px;background:var(--card);border:1px solid var(--line);position:relative}
+.st::before{counter-increment:st;content:"0" counter(st);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#111;font-weight:600;margin-bottom:40px}
+.st h4{font-size:var(--fs-h4);margin-bottom:10px}.st p{color:var(--mut);font-size:var(--fs-sm);line-height:1.55}
+.college{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:12px}
+.tags span{padding:13px 20px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:var(--fs-sm);transition:.25s}
+.tags span:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.faq{max-width:860px;margin-top:40px}
+.faq details{border-bottom:1px solid var(--line);padding:24px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:var(--fs-h4);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--orange);transition:.25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);font-size:var(--fs-md);line-height:1.6;margin-top:14px;max-width:720px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.cc{padding:34px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:.3s}
+.cc:hover{transform:translateY(-6px);background:rgba(255,255,255,.08)}
+.cc small{color:var(--mut);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase}
+.cc b{font-size:var(--fs-h3);font-weight:600}
+@media(max-width:1100px){.steps,.college,.contact{grid-template-columns:1fr}}
+
 .rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -174,7 +197,7 @@ footer .brand img{height:40px}
       <div><b>LEGACY</b><span>Online School</span></div>
     </a>
     <div class="links">
-      <a href="#about">About</a><a href="#programs">Academics</a><a href="#offer">Admissions</a><a href="#community">Community</a>
+      <a href="#about">About</a><a href="#programs">Academics</a><a href="#offer">Admissions</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-r">
       <a class="phone" href="tel:+18557254985">+1 (855) 725 4985</a>
@@ -255,6 +278,43 @@ footer .brand img{height:40px}
     </div>
   </section>
 
+  <section id="how">
+    <div class="rv">
+      <div class="eyebrow">How it works</div>
+      <h2>Start learning in three steps</h2>
+      <p class="sub">Year-round enrollment: families can join at any time.</p>
+    </div>
+    <div class="steps">
+      <div class="st rv" style="--c:var(--cyan)"><h4>Try 3 live classes</h4><p>Leave your contact details and join a free trial day: group or self-paced, your choice.</p></div>
+      <div class="st rv" style="--c:var(--orange)"><h4>Choose a program</h4><p>Group classes, one-on-one or self-paced, with AP, honors and extracurriculars on top.</p></div>
+      <div class="st rv" style="--c:var(--pink)"><h4>Enroll &amp; save 20%</h4><p>Apply online, get a personal Learning Support Specialist and start the school year.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="college">
+      <div class="rv">
+        <div class="eyebrow">College &amp; career</div>
+        <h2>Ready for what comes after school</h2>
+        <p class="sub">We work with the College Board to prepare students for university and STEM careers.</p>
+      </div>
+      <div class="tags rv">
+        <span>Advanced Placement (AP)</span><span>Honors / credit classes</span><span>Dual enrollment</span><span>STEM diploma endorsement</span><span>SAT &amp; ACT prep</span><span>Financial aid &amp; scholarships</span><span>University selection</span><span>Personal statements &amp; essays</span><span>College interview prep</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="rv"><div class="eyebrow">FAQ</div><h2>Questions parents ask</h2></div>
+    <div class="faq rv">
+      <details open><summary>Is Legacy Online School accredited?</summary><p>Yes. The school is accredited by the Western Association of Schools and Colleges (WASC) and the State of Florida.</p></details>
+      <details><summary>Will my child receive a diploma?</summary><p>Students who complete all graduation requirements receive a US-accredited diploma and transcripts, recognized by colleges and universities in the United States.</p></details>
+      <details><summary>How much does it cost?</summary><p>Tuition starts from $149 per month, with flexible payment plans, different schedules and special discounts. Enroll online and save 20%.</p></details>
+      <details><summary>What learning formats are available?</summary><p>Three styles: group live classes, one-on-one lessons with a teacher, and self-paced learning.</p></details>
+      <details><summary>Can we try it before enrolling?</summary><p>Yes. You can join 3 live classes for free and experience a full day of education.</p></details>
+    </div>
+  </section>
+
   <div class="offer rv" id="offer">
     <div>
       <div class="eyebrow" style="color:#fff;opacity:.85">Limited time offer</div>
@@ -264,6 +324,14 @@ footer .brand img{height:40px}
     <div class="big">20% off</div>
     <a href="#" class="btn" style="grid-column:1/-1;justify-self:start">Try 3 Live Classes Free →</a>
   </div>
+
+  <section id="contact">
+    <div class="rv"><div class="eyebrow">Contact</div><h2>Have questions? Get in touch</h2></div>
+    <div class="contact">
+      <a class="cc rv" href="tel:+18557254985"><small>Phone</small><b>+1 (855) 725 4985</b></a>
+      <a class="cc rv" href="https://legacyonlineschool.com"><small>Website</small><b>legacyonlineschool.com</b></a>
+    </div>
+  </section>
 
   <footer>
     <div>
